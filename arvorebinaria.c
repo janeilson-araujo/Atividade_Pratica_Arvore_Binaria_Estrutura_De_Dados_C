@@ -1,9 +1,44 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-typedef struct arvorebi{
+typedef struct arvorebi
+{
     int dado;
     struct arvorebi *filhoEsquerdo;
     struct arvorebi *filhoDireito;
-}arvorebi, *Parvoreib;
+} arvorebi, *Parvorebi;
 
+static Parvorebi raiz;
+
+void inserir(int dado)
+{
+    if (raiz->dado == NULL)
+    {
+        raiz->dado = dado;
+        return;
+    }
+
+    Parvorebi p = calloc(1, sizeof(arvorebi));
+    p->dado = dado;
+
+    Parvorebi no = raiz;
+
+    while (1)
+    {
+
+        if (dado < no->dado || no->filhoEsquerdo == NULL)
+        {
+            no->filhoEsquerdo = p;
+        }
+        else if (dado > no->dado || no->filhoDireito == NULL)
+        {
+            no->filhoDireito = p;
+        }
+
+        
+    }
+}
+
+int calcularaltura()
+{
+}
