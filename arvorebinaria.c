@@ -22,28 +22,33 @@ void inserir(int dado)
     p->dado = dado;
 
     Parvorebi no = raiz;
+    int inserido = 0;
 
-    while (/* a definir*/)
+    while (inserido == 0)
     {
         if (no->filhoEsquerdo != NULL || no->filhoDireito != NULL)
         {
-            if (dado < no->dado)
+            if (dado < no->dado && no->filhoEsquerdo != NULL)
             {
                 no = no->filhoEsquerdo;
             }
-            else if (dado > no->dado)
+            else if (dado > no->dado && no->filhoDireito != NULL)
             {
                 no = no->filhoDireito;
             }
         }
-
-        if (dado < no->dado || no->filhoEsquerdo == NULL)
+        else
         {
-            no->filhoEsquerdo = p;
-        }
-        else if (dado > no->dado || no->filhoDireito == NULL)
-        {
-            no->filhoDireito = p;
+            if (dado < no->dado && no->filhoEsquerdo == NULL)
+            {
+                no->filhoEsquerdo = p;
+                inserido = 1;
+            }
+            else if (dado > no->dado && no->filhoDireito == NULL)
+            {
+                no->filhoDireito = p;
+                inserido = 1;
+            }
         }
     }
 }
