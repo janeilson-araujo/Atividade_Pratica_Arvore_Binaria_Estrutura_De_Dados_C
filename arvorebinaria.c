@@ -12,44 +12,49 @@ static Parvorebi raiz;
 
 void inserir(int dado)
 {
-    if (raiz->dado == NULL)
+    if (raiz == NULL)
     {
+        raiz = calloc(1, sizeof(arvorebi));
+
         raiz->dado = dado;
+
         return;
     }
 
-    Parvorebi p = calloc(1, sizeof(arvorebi));
-    p->dado = dado;
+    Parvorebi novoNo = calloc(1, sizeof(arvorebi));
+    novoNo->dado = dado;
 
-    Parvorebi no = raiz;
+    Parvorebi noAtual = raiz;
     int inserido = 0;
 
     while (inserido == 0)
     {
-        if (no->filhoEsquerdo != NULL || no->filhoDireito != NULL)
+        /*
+        if (noAtual->filhoEsquerdo != NULL || noAtual->filhoDireito != NULL)
         {
-            if (dado < no->dado && no->filhoEsquerdo != NULL)
+            if (dado < noAtual->dado && noAtual->filhoEsquerdo != NULL)
             {
-                no = no->filhoEsquerdo;
+                noAtual = noAtual->filhoEsquerdo;
             }
-            else if (dado > no->dado && no->filhoDireito != NULL)
+            else if (dado > noAtual->dado && noAtual->filhoDireito != NULL)
             {
-                no = no->filhoDireito;
+                noAtual = noAtual->filhoDireito;
             }
         }
         else
         {
-            if (dado < no->dado && no->filhoEsquerdo == NULL)
+            if (dado < noAtual->dado && noAtual->filhoEsquerdo == NULL)
             {
-                no->filhoEsquerdo = p;
+                noAtual->filhoEsquerdo = novoNo;
                 inserido = 1;
             }
-            else if (dado > no->dado && no->filhoDireito == NULL)
+            else if (dado > noAtual->dado && noAtual->filhoDireito == NULL)
             {
-                no->filhoDireito = p;
+                noAtual->filhoDireito = novoNo;
                 inserido = 1;
             }
         }
+        */
     }
 }
 
