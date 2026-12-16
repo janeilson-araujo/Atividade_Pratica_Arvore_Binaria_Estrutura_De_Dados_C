@@ -53,4 +53,27 @@ void inserir(int dado)
     }
 }
 
-int 
+static void calAlt(Parvorebi no,int alturaNo, int *alturaArvore){
+    if (no->filhoEsquerdo != NULL)
+    {
+        calAlt(no->filhoEsquerdo, alturaNo + 1, alturaArvore);
+    }
+    if (no->filhoDireito != NULL)
+    {
+        calAlt(no->filhoDireito, alturaNo + 1, alturaArvore);
+    }
+    
+    if (alturaNo > alturaArvore)
+    {
+        alturaArvore = alturaNo;
+    }
+    
+}
+
+int calcularAltura(){
+    int *alturaArvore = 0;
+    int alturaNo = 0;
+    calAlt(raiz, alturaNo, alturaArvore);
+
+    return alturaArvore;
+}
