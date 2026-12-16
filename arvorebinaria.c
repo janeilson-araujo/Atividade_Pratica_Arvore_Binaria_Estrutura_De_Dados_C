@@ -53,6 +53,4 @@ void inserir(int dado)
     }
 }
 
-int calcularaltura()
-{
-}
+int 
