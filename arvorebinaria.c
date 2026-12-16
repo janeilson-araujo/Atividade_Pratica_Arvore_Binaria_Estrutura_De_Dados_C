@@ -29,31 +29,38 @@ void inserir(int dado)
 
     while (inserido == 0)
     {
-        
-        if(novoNo->dado < noAtual->dado){
+
+        if (novoNo->dado < noAtual->dado)
+        {
             if (noAtual->filhoEsquerdo != NULL)
             {
                 noAtual = noAtual->filhoEsquerdo;
-            }else
+            }
+            else
             {
                 noAtual->filhoEsquerdo = novoNo;
                 inserido = 1;
             }
         }
-        else if(novoNo->dado > noAtual->dado){
+        else if (novoNo->dado > noAtual->dado)
+        {
             if (noAtual->filhoDireito != NULL)
             {
                 noAtual = noAtual->filhoDireito;
-            }else
+            }
+            else
             {
                 noAtual->filhoDireito = novoNo;
                 inserido = 1;
             }
         }
     }
+
+    return;
 }
 
-static void calAlt(Parvorebi no,int alturaNo, int *alturaArvore){
+static void calAlt(Parvorebi no, int alturaNo, int *alturaArvore)
+{
     if (no->filhoEsquerdo != NULL)
     {
         calAlt(no->filhoEsquerdo, alturaNo + 1, alturaArvore);
@@ -62,18 +69,28 @@ static void calAlt(Parvorebi no,int alturaNo, int *alturaArvore){
     {
         calAlt(no->filhoDireito, alturaNo + 1, alturaArvore);
     }
-    
+
     if (alturaNo > alturaArvore)
     {
         alturaArvore = alturaNo;
     }
-    
 }
 
-int calcularAltura(){
+int calcularAltura()
+{
     int *alturaArvore = 0;
     int alturaNo = 0;
     calAlt(raiz, alturaNo, alturaArvore);
 
     return alturaArvore;
+}
+
+int arvoreBiCheia()
+{
+
+}
+
+int arvoreBiCompleta()
+{
+
 }
