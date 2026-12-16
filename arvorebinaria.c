@@ -29,32 +29,27 @@ void inserir(int dado)
 
     while (inserido == 0)
     {
-        /*
-        if (noAtual->filhoEsquerdo != NULL || noAtual->filhoDireito != NULL)
-        {
-            if (dado < noAtual->dado && noAtual->filhoEsquerdo != NULL)
+        
+        if(novoNo->dado < noAtual->dado){
+            if (noAtual->filhoEsquerdo != NULL)
             {
                 noAtual = noAtual->filhoEsquerdo;
-            }
-            else if (dado > noAtual->dado && noAtual->filhoDireito != NULL)
-            {
-                noAtual = noAtual->filhoDireito;
-            }
-        }
-        else
-        {
-            if (dado < noAtual->dado && noAtual->filhoEsquerdo == NULL)
+            }else
             {
                 noAtual->filhoEsquerdo = novoNo;
                 inserido = 1;
             }
-            else if (dado > noAtual->dado && noAtual->filhoDireito == NULL)
+        }
+        else if(novoNo->dado > noAtual->dado){
+            if (noAtual->filhoDireito != NULL)
+            {
+                noAtual = noAtual->filhoDireito;
+            }else
             {
                 noAtual->filhoDireito = novoNo;
                 inserido = 1;
             }
         }
-        */
     }
 }
 
